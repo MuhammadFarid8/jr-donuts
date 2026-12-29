@@ -470,6 +470,267 @@
     .box-container { grid-template-columns: 1fr; }
     .section-title { font-size: 1.8rem; }
   }
+
+/* ===== JR DONUTS FEATURE EXTENSIONS ===== */
+.feature-toolbar {
+  max-width: 1200px; margin: -12px auto 28px; padding: 0 40px;
+  display: grid; grid-template-columns: minmax(180px, 1.5fr) repeat(2, minmax(150px, .8fr)) auto;
+  gap: 12px; align-items: center;
+}
+.feature-toolbar input, .feature-toolbar select {
+  width: 100%; padding: 13px 15px; border: 1px solid #ffd1e0;
+  border-radius: 13px; background: rgba(255,255,255,.92); color: #4a2c2a;
+  outline: none; font-size: .9rem;
+}
+.feature-toolbar input:focus, .feature-toolbar select:focus { border-color: #ff4d8d; box-shadow: 0 0 0 3px rgba(255,77,141,.12); }
+.feature-action {
+  border: 0; border-radius: 13px; padding: 13px 16px; cursor: pointer;
+  color: white; background: linear-gradient(135deg,#ff4d8d,#ff8fab); font-weight: 600;
+  white-space: nowrap;
+}
+.favorite-toggle {
+  position: absolute; top: 12px; right: 12px; z-index: 8; border: 0;
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  background: #fff; color: #ff4d8d; font-size: 1.2rem; box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+.favorite-toggle.active { background: #ff4d8d; color: white; }
+.feature-empty { grid-column: 1/-1; text-align: center; padding: 35px 15px; color: #8a6a68; background: rgba(255,255,255,.7); border-radius: 16px; }
+.promo-area { display: flex; gap: 8px; margin-top: 14px; }
+.promo-area input { min-width: 0; flex: 1; border: 1px solid #ffd1e0; border-radius: 10px; padding: 10px 12px; }
+.promo-area button { border: 0; border-radius: 10px; padding: 10px 14px; color: white; background: #9b6476; cursor: pointer; font-weight: 600; }
+.promo-message { font-size: .8rem; margin-top: 7px; min-height: 18px; color: #8a6a68; }
+.discount-row { color: #16834a; font-weight: 600; }
+.modal-content .field { text-align: left; margin: 12px 0; }
+.modal-content .field label { display: block; margin-bottom: 5px; font-size: .85rem; font-weight: 600; }
+.modal-content .field input, .modal-content .field textarea, .modal-content .field select {
+  width: 100%; padding: 11px 12px; border: 1px solid #f0c7d5; border-radius: 10px;
+  font: inherit; font-size: .9rem; color: #4a2c2a; background: white;
+}
+.modal-content .field textarea { min-height: 75px; resize: vertical; }
+.modal-content .form-actions { display: flex; gap: 9px; margin-top: 16px; }
+.modal-content .form-actions button { flex: 1; }
+.secondary-btn { border: 1px solid #ff8fab; background: white; color: #a33b65; border-radius: 25px; padding: 12px 18px; cursor: pointer; font-weight: 600; }
+.history-list { text-align: left; max-height: 300px; overflow-y: auto; margin: 15px 0; }
+.history-entry { border: 1px solid #ffe0ea; border-radius: 12px; padding: 12px; margin-bottom: 9px; font-size: .85rem; }
+.history-entry strong { color: #ff4d8d; }
+.toast-message {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+  opacity: 0; pointer-events: none; z-index: 2000; color: white;
+  background: #4a2c2a; padding: 12px 18px; border-radius: 30px;
+  box-shadow: 0 6px 22px rgba(0,0,0,.2); transition: .25s; text-align: center;
+  max-width: calc(100% - 32px); font-size: .9rem;
+}
+.toast-message.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 850px) {
+  .feature-toolbar { grid-template-columns: 1fr 1fr; padding: 0 20px; }
+  .feature-toolbar input[type="search"] { grid-column: 1/-1; }
+}
+@media (max-width: 520px) {
+  nav { padding: 12px 16px; }
+  .logo { font-size: 1.35rem; }
+  .cart-btn { padding: 9px 12px; font-size: .78rem; }
+  .hero { padding-left: 20px; padding-right: 20px; }
+  .catalog { padding-left: 20px; padding-right: 20px; }
+  .box-section { padding: 40px 18px; }
+  .box-visual { gap: 8px; padding: 14px; }
+  .feature-toolbar { padding: 0 20px; gap: 8px; }
+  .feature-toolbar select, .feature-toolbar input, .feature-action { padding: 11px 10px; font-size: .8rem; }
+  .modal-content { padding: 22px; max-height: 90vh; overflow-y: auto; }
+}
+
+
+/* ===== REAL STORE EXPERIENCE EXTENSIONS ===== */
+.promo-strip {
+  margin-top: 76px; padding: 10px 18px; text-align: center;
+  color: #fff; background: linear-gradient(90deg,#b83268,#ff4d8d,#b83268);
+  font-size: .88rem; font-weight: 600; letter-spacing: .2px;
+}
+.hero { min-height: calc(100vh - 76px); }
+.store-highlights {
+  max-width: 1120px; margin: 0 auto 25px; padding: 0 24px;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+}
+.highlight-item {
+  background: rgba(255,255,255,.78); border: 1px solid #ffe0ea;
+  border-radius: 15px; padding: 15px 12px; text-align: center;
+  box-shadow: 0 4px 16px rgba(255,105,180,.08);
+}
+.highlight-item .highlight-icon { font-size: 1.55rem; display: block; margin-bottom: 5px; }
+.highlight-item strong { display: block; color: #a83d68; font-size: .88rem; }
+.highlight-item span { display: block; color: #8b7774; font-size: .75rem; margin-top: 3px; }
+.info-section { max-width: 1120px; margin: 65px auto; padding: 0 28px; }
+.info-section .section-title { margin-top: 0; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+.about-card, .store-card {
+  background: rgba(255,255,255,.86); border: 1px solid #ffe0ea;
+  border-radius: 22px; padding: 28px; box-shadow: 0 8px 28px rgba(255,105,180,.1);
+}
+.about-card h3, .store-card h3 { color: #ff4d8d; font-size: 1.35rem; margin-bottom: 12px; }
+.about-card p, .store-card p { color: #765d59; line-height: 1.8; margin-bottom: 10px; }
+.about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.about-points span { background: #fff2f7; padding: 10px 12px; border-radius: 10px; font-size: .84rem; }
+.review-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.review-card {
+  background: white; border: 1px solid #ffe0ea; border-radius: 18px;
+  padding: 22px; box-shadow: 0 6px 20px rgba(255,105,180,.09);
+}
+.review-stars { color: #f3a72f; letter-spacing: 2px; margin-bottom: 10px; }
+.review-card p { color: #765d59; line-height: 1.7; font-size: .9rem; }
+.review-card strong { display: block; margin-top: 15px; color: #a83d68; }
+.review-note { color: #9a8580; font-size: .75rem; text-align: center; margin-top: 12px; }
+.faq-list { max-width: 820px; margin: auto; display: grid; gap: 10px; }
+.faq-item { background: white; border: 1px solid #ffe0ea; border-radius: 13px; overflow: hidden; }
+.faq-question {
+  width: 100%; border: 0; background: transparent; padding: 17px 19px;
+  text-align: left; font: inherit; font-weight: 600; color: #65413e;
+  display: flex; justify-content: space-between; cursor: pointer; gap: 15px;
+}
+.faq-answer { display: none; padding: 0 19px 17px; color: #806966; line-height: 1.7; font-size: .9rem; }
+.faq-item.open .faq-answer { display: block; }
+.faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contact-link {
+  display: inline-flex; margin-top: 8px; padding: 11px 16px; border-radius: 25px;
+  background: linear-gradient(135deg,#ff4d8d,#ff8fab); color: white;
+  text-decoration: none; font-weight: 600; font-size: .88rem;
+}
+.newsletter {
+  margin: 65px auto; max-width: 1050px; padding: 32px 25px; text-align: center;
+  background: linear-gradient(135deg,#fff,#ffe5ef); border: 1px solid #ffd1e0;
+  border-radius: 22px;
+}
+.newsletter h3 { color: #c33f75; font-size: 1.5rem; margin-bottom: 8px; }
+.newsletter p { color: #806966; margin-bottom: 17px; }
+.newsletter-form { display: flex; max-width: 500px; gap: 8px; margin: auto; }
+.newsletter-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid #f0c7d5; border-radius: 12px; }
+.newsletter-form button { border: 0; border-radius: 12px; padding: 12px 18px; color: white; background: #ff4d8d; font-weight: 600; cursor: pointer; }
+.product-detail-btn {
+  display: block; width: 100%; margin-top: 12px; padding: 9px;
+  border: 1px solid #ff8fab; border-radius: 11px; color: #c33f75;
+  background: white; cursor: pointer; font-weight: 600; position: relative; z-index: 7;
+}
+.product-detail-btn:hover { background: #fff1f6; }
+.detail-modal .modal-content { text-align: left; }
+.detail-modal .detail-price { color: #ff4d8d; font-size: 1.35rem; font-weight: 700; margin: 10px 0; }
+.detail-modal .detail-description { color: #765d59; line-height: 1.7; }
+.back-top {
+  position: fixed; right: 20px; bottom: 22px; z-index: 90; width: 46px; height: 46px;
+  border: 0; border-radius: 50%; color: white; background: #ff4d8d;
+  box-shadow: 0 5px 18px rgba(255,77,141,.35); cursor: pointer; display: none;
+}
+.back-top.visible { display: block; }
+footer .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 18px 0; }
+footer .footer-links a { color: #ffe0ea; text-decoration: none; font-size: .88rem; }
+footer .footer-links a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .store-highlights { grid-template-columns: repeat(2,1fr); }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .review-grid { grid-template-columns: 1fr; }
+  .info-section { margin: 45px auto; padding: 0 18px; }
+  .newsletter { margin: 45px 18px; }
+}
+@media (max-width: 480px) {
+  .promo-strip { margin-top: 65px; font-size: .75rem; }
+  .hero { min-height: auto; }
+  .newsletter-form { flex-direction: column; }
+  .about-points { grid-template-columns: 1fr; }
+}
+
+
+/* ===== DONUT STUDIO: DRAG, DROP & PERSONALIZATION ===== */
+.studio-panel {
+  max-width: 1000px; margin: 22px auto 0; padding: 22px;
+  border-radius: 20px; background: #fff; border: 1px solid #ffd5e3;
+  box-shadow: 0 8px 25px rgba(255,105,180,.1);
+}
+.studio-panel h3 { color: #c33f75; margin-bottom: 7px; }
+.studio-help { color: #806966; font-size: .86rem; line-height: 1.6; margin-bottom: 15px; }
+.studio-toppings { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+.studio-topping {
+  border: 1px dashed #ff9fbd; border-radius: 13px; padding: 12px 7px;
+  text-align: center; background: #fff7fa; cursor: grab; user-select: none;
+  transition: .2s; color: #684744;
+}
+.studio-topping:hover { transform: translateY(-3px); border-style: solid; background: #ffedf4; }
+.studio-topping .emoji { display: block; font-size: 1.55rem; margin-bottom: 5px; }
+.studio-topping strong { display: block; font-size: .78rem; }
+.studio-topping small { color: #c33f75; font-size: .72rem; }
+.box-slot { cursor: pointer; }
+.box-slot.drag-over { outline: 3px solid #ff4d8d; outline-offset: 2px; background: #ffe3ed; }
+.box-slot .slot-edit-tag {
+  position: absolute; bottom: -4px; right: -4px; z-index: 12;
+  background: #ff4d8d; color: white; border: 2px solid white;
+  border-radius: 50%; width: 25px; height: 25px; font-size: .75rem;
+  display: grid; place-items: center; cursor: pointer;
+}
+.box-slot .slot-topping-count {
+  position: absolute; top: -5px; left: -5px; z-index: 12;
+  border-radius: 20px; padding: 3px 7px; background: #70404f;
+  color: white; font-size: .65rem; font-weight: 700;
+}
+.studio-editor .modal-content { max-width: 540px; text-align: left; max-height: 90vh; overflow-y: auto; }
+.studio-editor h2 { margin-bottom: 5px; }
+.studio-editor .editor-subtitle { color: #806966; font-size: .85rem; margin-bottom: 15px; }
+.editor-topping-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.editor-topping-option {
+  padding: 11px; border: 1px solid #f4c6d6; border-radius: 11px;
+  background: white; color: #684744; cursor: pointer; text-align: left;
+}
+.editor-topping-option.selected { border-color: #ff4d8d; background: #fff0f6; box-shadow: 0 0 0 2px rgba(255,77,141,.1); }
+.editor-topping-option strong { display: block; font-size: .82rem; }
+.editor-topping-option small { color: #c33f75; }
+.editor-sauce-select {
+  width: 100%; padding: 12px; margin: 8px 0 14px;
+  border: 1px solid #f0c7d5; border-radius: 10px; color: #684744; background: white;
+}
+.editor-preview {
+  background: #fff6fa; border-radius: 13px; padding: 12px; margin: 14px 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.editor-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.editor-actions button { flex: 1; min-width: 110px; }
+.studio-status { margin-top: 12px; color: #987b77; font-size: .78rem; }
+.box-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.box-tools button {
+  border: 1px solid #ff9fbd; background: white; color: #a83d68;
+  border-radius: 20px; padding: 9px 13px; cursor: pointer; font-weight: 600; font-size: .8rem;
+}
+.box-tools button:hover { background: #fff0f6; }
+@media(max-width:650px) {
+  .studio-toppings { grid-template-columns: repeat(2,1fr); }
+  .studio-topping:last-child { grid-column: 1/-1; }
+  .studio-panel { margin-left: 15px; margin-right: 15px; padding: 16px; }
+}
+
+
+/* Final Donut Studio completion state */
+.closed-box-preview {
+  display: flex; align-items: center; justify-content: center; gap: 28px;
+  margin: 22px auto 8px; padding: 24px; max-width: 760px;
+  border: 1px solid #f3c6d5; border-radius: 22px;
+  background: linear-gradient(135deg,#fff8fb,#fff0f5);
+}
+.closed-box-preview[hidden] { display: none !important; }
+.closed-box-art {
+  position: relative; flex: 0 0 220px; height: 150px; border: 3px solid #d982a4;
+  border-radius: 12px 12px 18px 18px; overflow: hidden;
+  background: linear-gradient(145deg,#ffd9e7,#f7a9c7 65%,#ee8db5);
+  box-shadow: 0 13px 22px rgba(150,65,100,.16), inset 0 -8px 0 rgba(181,76,120,.10);
+}
+.closed-box-art:before { content:""; position:absolute; inset:0 0 auto; height:25px; background:#ffeaf2; border-bottom:2px solid #d982a4; }
+.closed-box-ribbon { position:absolute; top:0; bottom:0; left:50%; width:24px; transform:translateX(-50%); background:rgba(255,255,255,.62); border-left:1px solid #fff; border-right:1px solid #fff; }
+.closed-box-bow { position:absolute; z-index:2; top:4px; left:50%; transform:translateX(-50%); font-size:38px; line-height:1; }
+.closed-box-label { position:absolute; z-index:3; top:61px; left:50%; transform:translateX(-50%); width:145px; padding:8px 5px; border-radius:8px; background:#fff9fc; color:#a63e69; text-align:center; font-size:13px; font-weight:900; letter-spacing:1px; box-shadow:0 2px 6px #a64b6a22; }
+.closed-box-label span { display:block; margin-top:2px; font-size:7px; letter-spacing:2px; }
+.closed-box-copy { max-width:340px; color:#684744; }
+.closed-box-copy strong { display:block; color:#a83d68; font-size:1.12rem; }
+.closed-box-copy p { margin:8px 0 14px; font-size:.9rem; line-height:1.5; }
+.closed-box-edit { border:0; border-radius:20px; padding:10px 17px; color:white; background:#d94f85; font-weight:700; cursor:pointer; }
+.studio-topping { user-select:none; }
+.studio-topping:active { cursor:grabbing; }
+.box-slot.drag-over { outline:3px dashed #e45c91; outline-offset:2px; transform:scale(1.04); }
+@media(max-width:600px) { .closed-box-preview { flex-direction:column; text-align:center; gap:16px; padding:18px; } .closed-box-art { flex-basis:auto; width:220px; } }
+
 </style>
 </head>
 <body>
@@ -480,9 +741,16 @@
     <li><a href="#home">Home</a></li>
     <li><a href="#catalog">Katalog</a></li>
     <li><a href="#box">Build Box</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#reviews">Ulasan</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Kontak</a></li>
   </ul>
   <button class="cart-btn" onclick="scrollToBox()">🛒 Box Saya (<span id="cartCount">0</span>)</button>
 </nav>
+
+
+<div class="promo-strip">✨ Freshly made with love • Pesan box favoritmu hari ini • JR Donuts ✨</div>
 
 <section class="hero" id="home">
   <div class="hero-text">
@@ -493,6 +761,14 @@
   <div class="hero-donut strawberry" id="heroDonut"></div>
 </section>
 
+
+<section class="store-highlights" aria-label="Keunggulan JR Donuts">
+  <div class="highlight-item"><span class="highlight-icon">🍩</span><strong>Fresh Every Day</strong><span>Dibuat segar setiap hari</span></div>
+  <div class="highlight-item"><span class="highlight-icon">🎁</span><strong>Custom Your Box</strong><span>Pilih isi box sesukamu</span></div>
+  <div class="highlight-item"><span class="highlight-icon">💬</span><strong>Easy Order</strong><span>Pemesanan lewat WhatsApp</span></div>
+  <div class="highlight-item"><span class="highlight-icon">💗</span><strong>Made With Love</strong><span>Manis di setiap gigitan</span></div>
+</section>
+
 <h2 class="section-title" id="catalog">Pilih Rasa Favoritmu</h2>
 <div class="catalog" id="catalogGrid"></div>
 
@@ -500,6 +776,8 @@
   <h2 class="section-title">🎁 Box Donat Kamu</h2>
   <div class="box-container">
     <div class="box-visual" id="boxVisual"></div>
+
+
     <div class="box-info">
       <h3>Customize Your Box!</h3>
       <p>Pilih ukuran box, lalu klik donat di katalog untuk memasukkannya. <strong>Klik donat di dalam box</strong> jika ingin menghapusnya.</p>
@@ -528,6 +806,37 @@
       </div>
     </div>
   </div>
+  <div class="closed-box-preview" id="closedBoxPreview" hidden>
+    <div class="closed-box-art" aria-label="Preview box donat tertutup">
+      <div class="closed-box-ribbon"></div>
+      <div class="closed-box-bow">🎀</div>
+      <div class="closed-box-label">JR DONUTS <span>MADE WITH LOVE</span></div>
+    </div>
+    <div class="closed-box-copy">
+      <strong>Box kamu sudah lengkap dan siap dikemas!</strong>
+      <p id="closedBoxSummary">Semua donat sudah masuk ke dalam box.</p>
+      <button type="button" class="closed-box-edit" id="reopenBoxBtn">Edit isi box</button>
+    </div>
+  </div>
+
+  <div class="studio-panel" id="donutStudio">
+    <h3>🎨 Donut Studio — Kreasikan Box Kamu</h3>
+    <p class="studio-help">Tarik donat dari katalog ke slot box. Tarik topping ke donat yang sudah terisi. Kamu juga bisa klik donat di box untuk mengedit topping dan sausnya. Di HP, gunakan tombol Edit.</p>
+    <div class="studio-toppings" id="studioToppings">
+      <div class="studio-topping" draggable="true" data-topping="oreo"><span class="emoji">🍪</span><strong>Oreo Crumbs</strong><small>+Rp 2.000</small></div>
+      <div class="studio-topping" draggable="true" data-topping="sprinkles"><span class="emoji">🌈</span><strong>Rainbow Sprinkles</strong><small>+Rp 1.500</small></div>
+      <div class="studio-topping" draggable="true" data-topping="almond"><span class="emoji">🥜</span><strong>Almond Slice</strong><small>+Rp 2.500</small></div>
+      <div class="studio-topping" draggable="true" data-topping="cheese"><span class="emoji">🧀</span><strong>Cheese Crumble</strong><small>+Rp 2.000</small></div>
+      <div class="studio-topping" draggable="true" data-topping="chocochips"><span class="emoji">🍫</span><strong>Choco Chips</strong><small>+Rp 2.000</small></div>
+    </div>
+    <div class="box-tools">
+      <button type="button" id="randomBoxBtn">🎲 Buat Box Acak</button>
+      <button type="button" id="undoBoxBtn">↶ Undo</button>
+      <button type="button" id="redoBoxBtn">↷ Redo</button>
+      <button type="button" id="clearBoxBtn">Kosongkan Box</button>
+    </div>
+    <p class="studio-status" id="studioStatus" role="status" aria-live="polite">Pilih donat dari katalog untuk mulai mengisi box.</p>
+  </div>
 </section>
 
 <div class="modal" id="successModal">
@@ -540,8 +849,80 @@
   </div>
 </div>
 
+
+<section class="info-section" id="about">
+  <h2 class="section-title">Cerita JR Donuts</h2>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Donat kecil, kebahagiaan besar.</h3>
+      <p>JR Donuts hadir untuk menemani momen sederhana menjadi lebih manis. Pilih rasa favorit, susun box sesuai selera, dan bagikan kebahagiaan bersama orang terdekat.</p>
+      <p>Kami percaya setiap orang punya rasa favoritnya sendiri. Karena itu, kamu bisa membuat kombinasi donat sesuai keinginanmu.</p>
+      <div class="about-points">
+        <span>✓ Pilihan rasa beragam</span><span>✓ Box bisa dikustom</span>
+        <span>✓ Harga transparan</span><span>✓ Order praktis</span>
+      </div>
+    </div>
+    <div class="store-card">
+      <h3>Kenapa memilih JR Donuts?</h3>
+      <p>🍓 <strong>Banyak pilihan rasa</strong><br>Mulai dari cokelat, stroberi, matcha hingga red velvet.</p>
+      <p>📦 <strong>Box sesuai selera</strong><br>Pilih ukuran 6 atau 12 donat dan kombinasikan sendiri.</p>
+      <p>💬 <strong>Konfirmasi langsung</strong><br>Detail pesanan diteruskan ke WhatsApp untuk konfirmasi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="info-section" id="reviews">
+  <h2 class="section-title">Kata Mereka</h2>
+  <div class="review-grid">
+    <article class="review-card"><div class="review-stars">★★★★★</div><p>“Pilihan rasanya menarik dan bisa pilih isi box sendiri. Cocok untuk sharing bareng teman.”</p><strong>Pelanggan JR Donuts</strong></article>
+    <article class="review-card"><div class="review-stars">★★★★★</div><p>“Proses pilih donatnya gampang. Total harga juga langsung kelihatan sebelum pesan.”</p><strong>Pelanggan JR Donuts</strong></article>
+    <article class="review-card"><div class="review-stars">★★★★★</div><p>“Suka karena bisa campur beberapa rasa dalam satu box. Jadi tidak harus pilih satu rasa saja.”</p><strong>Pelanggan JR Donuts</strong></article>
+  </div>
+  <p class="review-note">Contoh tampilan testimoni. Ganti dengan ulasan pelanggan asli setelah toko menerima pesanan.</p>
+</section>
+
+<section class="info-section" id="faq">
+  <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-question" type="button">Bagaimana cara memesan donat? <span>＋</span></button><div class="faq-answer">Pilih donat dari katalog, masukkan ke box, lengkapi jumlah pesanan, lalu tekan Checkout. Isi data pemesan dan lanjutkan ke WhatsApp untuk konfirmasi.</div></div>
+    <div class="faq-item"><button class="faq-question" type="button">Apa saja ukuran box yang tersedia? <span>＋</span></button><div class="faq-answer">Saat ini tersedia pilihan box isi 6 dan 12 donat. Kamu bisa mengombinasikan rasa sesuai keinginan.</div></div>
+    <div class="faq-item"><button class="faq-question" type="button">Apakah harga sudah termasuk ongkir? <span>＋</span></button><div class="faq-answer">Belum. Biaya pengiriman perlu dikonfirmasi langsung melalui WhatsApp berdasarkan alamat dan ketersediaan layanan.</div></div>
+    <div class="faq-item"><button class="faq-question" type="button">Apakah pesanan langsung dibayar di website? <span>＋</span></button><div class="faq-answer">Belum. Website ini menyiapkan rincian pesanan dan meneruskannya ke WhatsApp. Metode pembayaran dikonfirmasi oleh admin.</div></div>
+    <div class="faq-item"><button class="faq-question" type="button">Apakah kode promo bisa digunakan? <span>＋</span></button><div class="faq-answer">Kode promo demo yang tersedia adalah JRHEMAT10 dan DONAT5. Kode ini masih berupa simulasi frontend dan belum divalidasi server.</div></div>
+  </div>
+</section>
+
+<section class="info-section" id="contact">
+  <h2 class="section-title">Temukan & Hubungi Kami</h2>
+  <div class="contact-grid">
+    <div class="store-card">
+      <h3>JR Donuts</h3>
+      <p>📍 UBSI Cikarang</p>
+      <p>📞 082211266154</p>
+      <p>🕒 Jam operasional dan ketersediaan produk dikonfirmasi melalui WhatsApp.</p>
+      <a class="contact-link" href="https://wa.me/6282211266154" target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+    <div class="store-card">
+      <h3>Informasi Pemesanan</h3>
+      <p>Untuk pesanan dalam jumlah besar, acara, atau permintaan khusus, hubungi admin terlebih dahulu.</p>
+      <p>Pastikan nama, nomor WhatsApp, metode pengambilan, dan alamat (jika pengiriman) sudah benar sebelum mengirim pesanan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <h3>Dapatkan Info Promo JR Donuts</h3>
+  <p>Masukkan email untuk menyimpan minat berlangganan promo di perangkat ini.</p>
+  <form class="newsletter-form" id="newsletterForm">
+    <input type="email" id="newsletterEmail" placeholder="Alamat email kamu" required aria-label="Alamat email">
+    <button type="submit">Daftar</button>
+  </form>
+  <small id="newsletterMessage" aria-live="polite"></small>
+</section>
+
 <footer>
   <p><strong>🍩 JR Donuts</strong> - Fresh & Homemade Everyday</p>
+  <div class="footer-links"><a href="#home">Home</a><a href="#catalog">Katalog</a><a href="#about">Tentang Kami</a><a href="#faq">FAQ</a><a href="#contact">Kontak</a></div>
   <p>📍 UBSI Cikarang | 📞 082211266154</p>
   <p>© 2026 JR Donuts — Muhammad Farid. All rights reserved.</p>
 </footer>
@@ -778,6 +1159,826 @@
 
   // Inisialisasi
   renderBox();
+</script>
+
+
+<script>
+/* ===== JR DONUTS: FITUR TAMBAHAN ===== */
+(() => {
+  const CART_KEY = 'jrDonuts_cart_v1';
+  const FAVORITES_KEY = 'jrDonuts_favorites_v1';
+  const HISTORY_KEY = 'jrDonuts_order_history_v1';
+  const PROMOS = { JRHEMAT10: 10, DONAT5: 5 };
+  let favorites = new Set();
+  let activePromo = '';
+  let currentDiscount = 0;
+  let toastTimer;
+
+  const safeRead = (key, fallback) => {
+    try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+    catch { return fallback; }
+  };
+  const safeWrite = (key, value) => {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch { showToast('Penyimpanan browser tidak tersedia.'); }
+  };
+  function showToast(message) {
+    let toast = document.getElementById('jrToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'jrToast'; toast.className = 'toast-message';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+  function getDiscount(subtotal) {
+    if (!activePromo || !PROMOS[activePromo]) return 0;
+    return Math.round(subtotal * PROMOS[activePromo] / 100);
+  }
+  function finalTotal() { return Math.max(0, getTotalPrice() - getDiscount(getTotalPrice())); }
+
+  // Tambahkan toolbar pencarian dan filter tanpa menghapus katalog yang sudah ada.
+  const catalogTitle = document.getElementById('catalog');
+  const toolbar = document.createElement('div');
+  toolbar.className = 'feature-toolbar';
+  toolbar.innerHTML = `
+    <input id="donutSearch" type="search" placeholder="Cari rasa donat..." aria-label="Cari donat">
+    <select id="donutSort" aria-label="Urutkan donat">
+      <option value="default">Urutkan: Rekomendasi</option>
+      <option value="low">Harga: Termurah</option>
+      <option value="high">Harga: Termahal</option>
+      <option value="name">Nama: A–Z</option>
+    </select>
+    <select id="donutFilter" aria-label="Filter donat">
+      <option value="all">Semua donat</option>
+      <option value="favorites">Wishlist saya</option>
+    </select>
+    <button class="feature-action" id="showHistoryBtn" type="button">Riwayat Pesanan</button>`;
+  catalogTitle.insertAdjacentElement('afterend', toolbar);
+
+  // Tambahkan panel promo ke bagian total.
+  const totalDisplay = document.querySelector('.total-display');
+  const promo = document.createElement('div');
+  promo.innerHTML = `
+    <div class="promo-area">
+      <input id="promoCode" type="text" placeholder="Kode promo (JRHEMAT10 / DONAT5)" maxlength="20" aria-label="Kode promo">
+      <button id="applyPromo" type="button">Pakai</button>
+    </div>
+    <div class="promo-message" id="promoMessage">Gunakan JRHEMAT10 untuk diskon 10% atau DONAT5 untuk diskon 5%.</div>
+    <div class="total-row discount-row" id="discountRow" hidden><span>Diskon:</span><span id="discountValue">- Rp 0</span></div>`;
+  totalDisplay.insertBefore(promo, document.getElementById('checkoutBtn'));
+
+  // Modal data pelanggan dan riwayat pesanan.
+  const checkoutModal = document.createElement('div');
+  checkoutModal.className = 'modal';
+  checkoutModal.id = 'customerModal';
+  checkoutModal.innerHTML = `
+    <div class="modal-content">
+      <h2>Detail Pemesanan</h2>
+      <p>Lengkapi data berikut sebelum melanjutkan ke WhatsApp JR Donuts.</p>
+      <form id="customerForm">
+        <div class="field"><label for="customerName">Nama lengkap *</label><input id="customerName" required maxlength="80" autocomplete="name" placeholder="Nama kamu"></div>
+        <div class="field"><label for="customerPhone">Nomor WhatsApp *</label><input id="customerPhone" required type="tel" maxlength="20" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
+        <div class="field"><label for="orderMethod">Metode pesanan *</label><select id="orderMethod"><option value="Ambil sendiri">Ambil sendiri</option><option value="Pengiriman">Pengiriman</option></select></div>
+        <div class="field" id="addressField" hidden><label for="customerAddress">Alamat pengiriman *</label><textarea id="customerAddress" maxlength="300" placeholder="Alamat lengkap"></textarea></div>
+        <div class="field"><label for="customerNote">Catatan tambahan</label><textarea id="customerNote" maxlength="300" placeholder="Contoh: tanpa topping tertentu (opsional)"></textarea></div>
+        <div class="form-actions">
+          <button class="secondary-btn" type="button" id="cancelCustomer">Kembali</button>
+          <button class="close-modal" type="submit">Lanjut ke WhatsApp</button>
+        </div>
+      </form>
+    </div>`;
+  document.body.appendChild(checkoutModal);
+
+  const historyModal = document.createElement('div');
+  historyModal.className = 'modal';
+  historyModal.id = 'historyModal';
+  historyModal.innerHTML = `
+    <div class="modal-content">
+      <h2>Riwayat Pesanan</h2>
+      <p>Riwayat ini tersimpan di browser/perangkat ini.</p>
+      <div class="history-list" id="historyList"></div>
+      <button class="close-modal" type="button" id="closeHistory">Tutup</button>
+    </div>`;
+  document.body.appendChild(historyModal);
+
+  // Muat wishlist dan keranjang dari browser.
+  favorites = new Set(safeRead(FAVORITES_KEY, []));
+  const savedCart = safeRead(CART_KEY, null);
+  if (savedCart && Array.isArray(savedCart.items)) {
+    boxSize = [6, 12].includes(Number(savedCart.size)) ? Number(savedCart.size) : 6;
+    const validIds = savedCart.items.map(Number);
+    boxItems = validIds.map(id => donuts.find(d => d.id === id)).filter(Boolean).slice(0, boxSize);
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.size) === boxSize);
+    });
+  }
+
+  // Bungkus renderBox yang lama agar setiap perubahan ikut tersimpan.
+  const originalRenderBox = window.renderBox;
+  window.renderBox = function() {
+    originalRenderBox();
+    safeWrite(CART_KEY, { size: boxSize, items: boxItems.map(item => item.id) });
+    updatePromoDisplay();
+  };
+
+  function renderFavoritesAndFilter() {
+    const search = (document.getElementById('donutSearch').value || '').trim().toLowerCase();
+    const filter = document.getElementById('donutFilter').value;
+    const sort = document.getElementById('donutSort').value;
+    let list = [...donuts].filter(d => {
+      const matchesSearch = `${d.name} ${d.desc}`.toLowerCase().includes(search);
+      const matchesFavorite = filter !== 'favorites' || favorites.has(d.id);
+      return matchesSearch && matchesFavorite;
+    });
+    if (sort === 'low') list.sort((a,b) => a.price - b.price);
+    if (sort === 'high') list.sort((a,b) => b.price - a.price);
+    if (sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name, 'id'));
+    const grid = document.getElementById('catalogGrid');
+    grid.innerHTML = '';
+    if (!list.length) {
+      grid.innerHTML = '<div class="feature-empty">Tidak ada donat yang cocok. Coba kata kunci atau filter lain.</div>';
+      return;
+    }
+    list.forEach(d => {
+      const card = document.createElement('div');
+      card.className = `donut-card ${d.class}`;
+      card.addEventListener('click', e => addDonutToBox(d, e));
+      const visual = document.createElement('div');
+      visual.className = 'donut-visual';
+      visual.appendChild(createDonutElement(d));
+      const name = document.createElement('div'); name.className = 'donut-name'; name.textContent = d.name;
+      const price = document.createElement('div'); price.className = 'donut-price'; price.textContent = formatRupiah(d.price);
+      const desc = document.createElement('div'); desc.className = 'donut-desc'; desc.textContent = d.desc;
+      const favorite = document.createElement('button');
+      favorite.type = 'button'; favorite.className = `favorite-toggle ${favorites.has(d.id) ? 'active' : ''}`;
+      favorite.textContent = favorites.has(d.id) ? '♥' : '♡';
+      favorite.setAttribute('aria-label', favorites.has(d.id) ? 'Hapus dari wishlist' : 'Tambah ke wishlist');
+      favorite.addEventListener('click', e => {
+        e.stopPropagation();
+        if (favorites.has(d.id)) favorites.delete(d.id); else favorites.add(d.id);
+        safeWrite(FAVORITES_KEY, [...favorites]);
+        renderFavoritesAndFilter();
+        showToast(favorites.has(d.id) ? 'Ditambahkan ke wishlist.' : 'Dihapus dari wishlist.');
+      });
+      card.append(favorite, visual, name, price, desc);
+      grid.appendChild(card);
+    });
+  }
+
+  function updatePromoDisplay() {
+    const subtotal = getTotalPrice();
+    const discount = getDiscount(subtotal);
+    const row = document.getElementById('discountRow');
+    if (row) {
+      row.hidden = discount <= 0;
+      document.getElementById('discountValue').textContent = '- ' + formatRupiah(discount);
+      document.getElementById('totalPrice').textContent = formatRupiah(subtotal - discount);
+    }
+  }
+
+  document.getElementById('donutSearch').addEventListener('input', renderFavoritesAndFilter);
+  document.getElementById('donutSort').addEventListener('change', renderFavoritesAndFilter);
+  document.getElementById('donutFilter').addEventListener('change', renderFavoritesAndFilter);
+  document.getElementById('applyPromo').addEventListener('click', () => {
+    const code = document.getElementById('promoCode').value.trim().toUpperCase();
+    const message = document.getElementById('promoMessage');
+    if (!code) { activePromo = ''; message.textContent = 'Masukkan kode promo terlebih dahulu.'; }
+    else if (PROMOS[code]) { activePromo = code; message.textContent = `Kode ${code} berhasil digunakan (${PROMOS[code]}% diskon).`; }
+    else { activePromo = ''; message.textContent = 'Kode promo tidak valid.'; }
+    updatePromoDisplay();
+  });
+
+  document.getElementById('orderMethod').addEventListener('change', e => {
+    const delivery = e.target.value === 'Pengiriman';
+    document.getElementById('addressField').hidden = !delivery;
+    document.getElementById('customerAddress').required = delivery;
+  });
+  document.getElementById('cancelCustomer').addEventListener('click', () => checkoutModal.classList.remove('active'));
+  document.getElementById('customerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (boxItems.length !== boxSize) return;
+    const name = document.getElementById('customerName').value.trim();
+    const phone = document.getElementById('customerPhone').value.trim();
+    const method = document.getElementById('orderMethod').value;
+    const address = document.getElementById('customerAddress').value.trim();
+    const note = document.getElementById('customerNote').value.trim();
+    if (!name || !phone || (method === 'Pengiriman' && !address)) return;
+
+    const grouped = {};
+    boxItems.forEach(item => {
+      if (!grouped[item.name]) grouped[item.name] = { qty: 0, price: item.price };
+      grouped[item.name].qty++;
+    });
+    const lines = Object.entries(grouped).map(([product, data]) =>
+      `- ${product} x${data.qty}: ${formatRupiah(data.price * data.qty)}`
+    );
+    const subtotal = getTotalPrice();
+    const discount = getDiscount(subtotal);
+    const orderCode = 'JR-' + Date.now().toString().slice(-8);
+    const message = [
+      '*PESANAN JR DONUTS*', `Kode: ${orderCode}`, '',
+      `Nama: ${name}`, `WhatsApp pelanggan: ${phone}`, `Metode: ${method}`,
+      ...(method === 'Pengiriman' ? [`Alamat: ${address}`] : []), '',
+      '*Detail pesanan:*', ...lines, '',
+      `Subtotal: ${formatRupiah(subtotal)}`,
+      ...(discount ? [`Promo: ${activePromo} (-${formatRupiah(discount)})`] : []),
+      `*Total: ${formatRupiah(subtotal - discount)}*`,
+      ...(note ? ['', `Catatan: ${note}`] : []),
+      '', 'Mohon konfirmasi ketersediaan dan pesanan saya. Terima kasih.'
+    ].join('\n');
+
+    const history = safeRead(HISTORY_KEY, []);
+    history.unshift({ code: orderCode, date: new Date().toLocaleString('id-ID'), name, method, total: subtotal - discount, items: boxItems.map(item => item.name), status: 'Disiapkan untuk WhatsApp' });
+    safeWrite(HISTORY_KEY, history.slice(0, 30));
+
+    const waUrl = 'https://wa.me/6282211266154?text=' + encodeURIComponent(message);
+    checkoutModal.classList.remove('active');
+    const successModal = document.getElementById('successModal');
+    document.querySelector('#successModal h2').textContent = 'Pesanan Siap Dikirim!';
+    document.querySelector('#successModal p').textContent = 'WhatsApp akan terbuka dengan rincian pesanan. Tekan tombol Kirim di WhatsApp untuk mengirim pesanan ke JR Donuts.';
+    document.querySelector('#successModal .close-modal').textContent = 'Selesai & Buat Box Baru';
+    const receiptBox = document.getElementById('receiptBox');
+    receiptBox.innerHTML = '';
+    Object.entries(grouped).forEach(([product, data]) => {
+      const row = document.createElement('div'); row.className = 'receipt-item';
+      const left = document.createElement('span'); left.textContent = `${product} × ${data.qty}`;
+      const right = document.createElement('span'); right.textContent = formatRupiah(data.price * data.qty);
+      row.append(left, right); receiptBox.appendChild(row);
+    });
+    const totalRow = document.createElement('div'); totalRow.className = 'receipt-total';
+    totalRow.textContent = `Total Bayar: ${formatRupiah(subtotal - discount)}`;
+    receiptBox.appendChild(totalRow);
+    successModal.classList.add('active');
+    window.open(waUrl, '_blank', 'noopener');
+  });
+
+  // Ganti checkout lama: sekarang meminta detail pelanggan terlebih dahulu.
+  window.checkout = function() {
+    if (boxItems.length !== boxSize) {
+      showToast(`Lengkapi box terlebih dahulu: ${boxItems.length}/${boxSize} donat.`);
+      return;
+    }
+    checkoutModal.classList.add('active');
+  };
+
+  function showHistory() {
+    const history = safeRead(HISTORY_KEY, []);
+    const list = document.getElementById('historyList');
+    list.innerHTML = '';
+    if (!history.length) {
+      list.textContent = 'Belum ada riwayat pesanan di perangkat ini.';
+    } else {
+      history.forEach(order => {
+        const entry = document.createElement('div'); entry.className = 'history-entry';
+        const title = document.createElement('strong'); title.textContent = `${order.code} • ${order.date}`;
+        const details = document.createElement('div');
+        details.textContent = `${order.name} | ${order.method} | ${formatRupiah(order.total)} | ${order.status}`;
+        const products = document.createElement('div'); products.textContent = order.items.join(', ');
+        entry.append(title, details, products); list.appendChild(entry);
+      });
+    }
+    historyModal.classList.add('active');
+  }
+  document.getElementById('showHistoryBtn').addEventListener('click', showHistory);
+  document.getElementById('closeHistory').addEventListener('click', () => historyModal.classList.remove('active'));
+
+  // Perbarui katalog dan keranjang tersimpan saat halaman dibuka.
+  renderFavoritesAndFilter();
+  window.renderBox();
+})();
+</script>
+
+
+<script>
+/* ===== JR DONUTS: STORE EXPERIENCE INTERACTIONS ===== */
+(() => {
+  const grid = document.getElementById('catalogGrid');
+  if (!grid) return;
+
+  // Product quick-view modal
+  const detailModal = document.createElement('div');
+  detailModal.className = 'modal detail-modal';
+  detailModal.id = 'productDetailModal';
+  detailModal.innerHTML = `<div class="modal-content">
+    <h2 id="detailName">Detail Produk</h2>
+    <div id="detailVisual" style="width:150px;height:150px;margin:15px auto"></div>
+    <div class="detail-price" id="detailPrice"></div>
+    <p class="detail-description" id="detailDescription"></p>
+    <p style="margin-top:12px;color:#806966;font-size:.85rem">Klik “Tambah ke Box” untuk memilih produk ini.</p>
+    <div class="form-actions">
+      <button class="secondary-btn" type="button" id="detailClose">Tutup</button>
+      <button class="close-modal" type="button" id="detailAdd">Tambah ke Box</button>
+    </div>
+  </div>`;
+  document.body.appendChild(detailModal);
+  let selectedProduct = null;
+
+  function showProductDetail(product) {
+    selectedProduct = product;
+    document.getElementById('detailName').textContent = product.name;
+    document.getElementById('detailPrice').textContent = formatRupiah(product.price);
+    document.getElementById('detailDescription').textContent = `${product.desc}. Pilihan donat untuk melengkapi box favoritmu.`;
+    const visual = document.getElementById('detailVisual');
+    visual.innerHTML = '';
+    visual.appendChild(createDonutElement(product));
+    detailModal.classList.add('active');
+  }
+
+  function addDetailButtons() {
+    grid.querySelectorAll('.donut-card').forEach(card => {
+      if (card.querySelector('.product-detail-btn')) return;
+      const name = card.querySelector('.donut-name')?.textContent;
+      const product = donuts.find(item => item.name === name);
+      if (!product) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'product-detail-btn';
+      button.textContent = 'Lihat detail produk';
+      button.addEventListener('click', event => {
+        event.stopPropagation();
+        showProductDetail(product);
+      });
+      card.appendChild(button);
+    });
+  }
+
+  const observer = new MutationObserver(addDetailButtons);
+  observer.observe(grid, { childList: true, subtree: true });
+  addDetailButtons();
+
+  document.getElementById('detailClose').addEventListener('click', () => detailModal.classList.remove('active'));
+  document.getElementById('detailAdd').addEventListener('click', () => {
+    if (!selectedProduct) return;
+    detailModal.classList.remove('active');
+    addDonutToBox(selectedProduct, { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
+    document.getElementById('box').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => button.closest('.faq-item').classList.toggle('open'));
+  });
+
+  // Newsletter demo: saves email locally only; no email is sent.
+  const newsletterForm = document.getElementById('newsletterForm');
+  newsletterForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    const email = document.getElementById('newsletterEmail').value.trim();
+    if (!email) return;
+    try {
+      const list = JSON.parse(localStorage.getItem('jrDonuts_newsletter_v1') || '[]');
+      if (!list.includes(email)) list.push(email);
+      localStorage.setItem('jrDonuts_newsletter_v1', JSON.stringify(list));
+      document.getElementById('newsletterMessage').textContent = 'Email tersimpan di browser ini. Fitur pengiriman newsletter membutuhkan backend.';
+      newsletterForm.reset();
+    } catch {
+      document.getElementById('newsletterMessage').textContent = 'Browser tidak mengizinkan penyimpanan data.';
+    }
+  });
+
+  // Back-to-top shortcut
+  const backTop = document.createElement('button');
+  backTop.type = 'button'; backTop.className = 'back-top';
+  backTop.textContent = '↑'; backTop.setAttribute('aria-label', 'Kembali ke atas');
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(backTop);
+  window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 500), { passive: true });
+
+  // Close added modals when clicking outside the content.
+  [detailModal, document.getElementById('customerModal'), document.getElementById('historyModal')].forEach(modal => {
+    modal?.addEventListener('click', event => {
+      if (event.target === modal) modal.classList.remove('active');
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* ===== JR DONUTS DONUT STUDIO ENGINE ===== */
+(() => {
+  const STUDIO_CART_KEY = 'jrDonuts_studio_cart_v1';
+  const toppingCatalog = {
+    oreo: { id: 'oreo', name: 'Oreo Crumbs', price: 2000, emoji: '🍪' },
+    sprinkles: { id: 'sprinkles', name: 'Rainbow Sprinkles', price: 1500, emoji: '🌈' },
+    almond: { id: 'almond', name: 'Almond Slice', price: 2500, emoji: '🥜' },
+    cheese: { id: 'cheese', name: 'Cheese Crumble', price: 2000, emoji: '🧀' },
+    chocochips: { id: 'chocochips', name: 'Choco Chips', price: 2000, emoji: '🍫' }
+  };
+  const sauceCatalog = {
+    none: { id: 'none', name: 'Tanpa saus tambahan', price: 0 },
+    chocolate: { id: 'chocolate', name: 'Extra Chocolate Drizzle', price: 1500 },
+    strawberry: { id: 'strawberry', name: 'Strawberry Drizzle', price: 1500 },
+    caramel: { id: 'caramel', name: 'Caramel Drizzle', price: 2000 },
+    matcha: { id: 'matcha', name: 'Matcha Drizzle', price: 2000 }
+  };
+  let activeSlot = null;
+  let historyStack = [];
+  let redoStack = [];
+  let editingToppings = [];
+  let editingSauce = 'none';
+  let lastSnapshot = '';
+
+  const studio = document.getElementById('donutStudio');
+  if (!studio || !window.renderBox) return;
+  const status = document.getElementById('studioStatus');
+  const say = msg => { status.textContent = msg; };
+  document.getElementById('reopenBoxBtn')?.addEventListener('click', () => {
+    const openVisual = document.getElementById('boxVisual');
+    const closedPreview = document.getElementById('closedBoxPreview');
+    if (openVisual) openVisual.style.display = '';
+    if (closedPreview) closedPreview.hidden = true;
+    say('Mode edit dibuka. Klik donat untuk mengubah topping atau saus.');
+  });
+
+  function snapshot() {
+    return JSON.stringify({
+      size: boxSize,
+      items: boxItems.map(item => ({
+        id: item.id,
+        toppings: (item.customToppings || []).map(t => t.id),
+        sauce: item.customSauce || 'none'
+      }))
+    });
+  }
+  function remember() {
+    const now = snapshot();
+    if (now === lastSnapshot) return;
+    if (lastSnapshot) historyStack.push(lastSnapshot);
+    if (historyStack.length > 30) historyStack.shift();
+    redoStack = [];
+    lastSnapshot = now;
+  }
+  function persistStudio() {
+    try { localStorage.setItem(STUDIO_CART_KEY, snapshot()); } catch {}
+  }
+  function restoreStudio() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STUDIO_CART_KEY) || 'null');
+      if (!saved || !Array.isArray(saved.items)) return;
+      saved.items.forEach((savedItem, index) => {
+        const item = boxItems[index];
+        if (!item || item.id !== savedItem.id) return;
+        item.customToppings = (savedItem.toppings || []).map(id => toppingCatalog[id]).filter(Boolean);
+        item.customSauce = sauceCatalog[savedItem.sauce] ? savedItem.sauce : 'none';
+      });
+    } catch {}
+  }
+  restoreStudio();
+
+  function extrasPrice(item) {
+    const toppings = (item.customToppings || []).reduce((sum, topping) => sum + topping.price, 0);
+    const sauce = sauceCatalog[item.customSauce || 'none']?.price || 0;
+    return toppings + sauce;
+  }
+  window.getTotalPrice = function() {
+    return boxItems.reduce((sum, item) => sum + item.price + extrasPrice(item), 0);
+  };
+
+  const oldRender = window.renderBox;
+  window.renderBox = function() {
+    oldRender();
+    const isComplete = boxItems.length === boxSize && boxSize > 0;
+    const openVisual = document.getElementById('boxVisual');
+    const closedPreview = document.getElementById('closedBoxPreview');
+    if (closedPreview && openVisual) {
+      openVisual.style.display = isComplete ? 'none' : '';
+      closedPreview.hidden = !isComplete;
+      const summary = document.getElementById('closedBoxSummary');
+      if (summary && isComplete) summary.textContent = `Isi ${boxSize} donat pilihanmu sudah lengkap. Total sementara ${formatRupiah(window.getTotalPrice())}.`;
+    }
+    const slots = document.querySelectorAll('#boxVisual .box-slot');
+    slots.forEach((slot, index) => {
+      const item = boxItems[index];
+      slot.onclick = () => item ? openEditor(index) : say('Pilih donat dari katalog, lalu jatuhkan ke slot kosong.');
+      slot.addEventListener('dragover', event => { event.preventDefault(); slot.classList.add('drag-over'); });
+      slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+      slot.addEventListener('drop', event => {
+        event.preventDefault();
+        slot.classList.remove('drag-over');
+        let payload;
+        try { payload = JSON.parse(event.dataTransfer.getData('application/x-jrdonut')); } catch {}
+        if (!payload) return;
+        if (payload.type === 'donut') {
+          const product = donuts.find(d => d.id === Number(payload.id));
+          if (!product) return;
+          const newItem = { ...product, customToppings: [], customSauce: 'none' };
+          if (index < boxItems.length) boxItems[index] = newItem;
+          else if (boxItems.length < boxSize) boxItems.push(newItem);
+          else return say('Box sudah penuh.');
+          remember(); window.renderBox(); say(`${product.name} ditempatkan di slot ${index + 1}.`);
+        } else if (payload.type === 'topping') {
+          if (!item) return say('Jatuhkan topping ke slot yang sudah berisi donat.');
+          applyTopping(index, payload.id);
+        }
+      });
+      if (item) {
+        const edit = document.createElement('button');
+        edit.type = 'button'; edit.className = 'slot-edit-tag'; edit.textContent = '✎';
+        edit.title = 'Edit donat dan topping';
+        edit.addEventListener('click', event => { event.stopPropagation(); openEditor(index); });
+        slot.appendChild(edit);
+        const count = (item.customToppings || []).length + (item.customSauce && item.customSauce !== 'none' ? 1 : 0);
+        if (count) {
+          const tag = document.createElement('span');
+          tag.className = 'slot-topping-count'; tag.textContent = `+${count}`;
+          slot.appendChild(tag);
+        }
+        if (count) {
+          const decoration = document.createElement('span');
+          decoration.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;z-index:7;pointer-events:none;font-size:1.05rem;text-shadow:0 1px 3px white';
+          decoration.textContent = (item.customToppings || []).map(t => t.emoji).join('') + (item.customSauce !== 'none' ? ' ✨' : '');
+          slot.appendChild(decoration);
+        }
+      }
+    });
+    document.querySelectorAll('#catalogGrid .donut-card').forEach(card => {
+      const name = card.querySelector('.donut-name')?.textContent;
+      const product = donuts.find(d => d.name === name);
+      if (!product || card.dataset.studioDragReady) return;
+      card.dataset.studioDragReady = '1';
+      card.draggable = true;
+      card.addEventListener('dragstart', event => {
+        event.dataTransfer.setData('application/x-jrdonut', JSON.stringify({ type: 'donut', id: product.id }));
+        event.dataTransfer.effectAllowed = 'copy';
+      });
+    });
+    persistStudio();
+    updateStudioPrice();
+  };
+
+  function updateStudioPrice() {
+    const total = window.getTotalPrice();
+    const priceEl = document.getElementById('totalPrice');
+    if (priceEl) {
+      const activePromoText = document.getElementById('promoCode')?.value?.trim().toUpperCase();
+      const discounts = { JRHEMAT10: 10, DONAT5: 5 };
+      const discount = discounts[activePromoText] ? Math.round(total * discounts[activePromoText] / 100) : 0;
+      priceEl.textContent = formatRupiah(total - discount);
+      const row = document.getElementById('discountRow');
+      if (row && discount) {
+        row.hidden = false;
+        document.getElementById('discountValue').textContent = '- ' + formatRupiah(discount);
+      }
+    }
+  }
+
+  function applyTopping(index, id) {
+    const topping = toppingCatalog[id];
+    const item = boxItems[index];
+    if (!topping || !item) return;
+    item.customToppings = item.customToppings || [];
+    if (item.customToppings.some(t => t.id === id)) return say(`${topping.name} sudah dipakai pada donat ini.`);
+    item.customToppings.push(topping);
+    remember(); window.renderBox();
+    say(`${topping.name} ditambahkan ke ${item.name}.`);
+  }
+
+  const editor = document.createElement('div');
+  editor.className = 'modal studio-editor';
+  editor.id = 'donutEditorModal';
+  editor.innerHTML = `
+    <div class="modal-content">
+      <h2 id="studioEditorTitle">Customize Donut</h2>
+      <p class="editor-subtitle">Pilih topping dan saus untuk donat di slot ini.</p>
+      <strong>Topping tambahan</strong>
+      <div class="editor-topping-list" id="editorToppingList"></div>
+      <strong style="display:block;margin-top:16px">Saus tambahan</strong>
+      <select class="editor-sauce-select" id="editorSauce">
+        <option value="none">Tanpa saus tambahan — Gratis</option>
+        <option value="chocolate">Extra Chocolate Drizzle — Rp 1.500</option>
+        <option value="strawberry">Strawberry Drizzle — Rp 1.500</option>
+        <option value="caramel">Caramel Drizzle — Rp 2.000</option>
+        <option value="matcha">Matcha Drizzle — Rp 2.000</option>
+      </select>
+      <div class="editor-preview"><span>Biaya kustomisasi</span><strong id="editorExtraPrice">Rp 0</strong></div>
+      <div class="editor-actions">
+        <button class="secondary-btn" type="button" id="removeStudioDonut">Hapus Donat</button>
+        <button class="secondary-btn" type="button" id="cancelStudioEdit">Batal</button>
+        <button class="close-modal" type="button" id="saveStudioEdit">Simpan</button>
+      </div>
+    </div>`;
+  document.body.appendChild(editor);
+
+  function openEditor(index) {
+    if (!boxItems[index]) return;
+    activeSlot = index;
+    const item = boxItems[index];
+    editingToppings = (item.customToppings || []).map(t => t.id);
+    editingSauce = item.customSauce || 'none';
+    document.getElementById('studioEditorTitle').textContent = `${item.name} — Slot ${index + 1}`;
+    const list = document.getElementById('editorToppingList');
+    list.innerHTML = '';
+    Object.values(toppingCatalog).forEach(topping => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'editor-topping-option' + (editingToppings.includes(topping.id) ? ' selected' : '');
+      button.innerHTML = `<strong>${topping.emoji} ${topping.name}</strong><small>+${formatRupiah(topping.price)}</small>`;
+      button.addEventListener('click', () => {
+        if (editingToppings.includes(topping.id)) editingToppings = editingToppings.filter(id => id !== topping.id);
+        else editingToppings.push(topping.id);
+        button.classList.toggle('selected', editingToppings.includes(topping.id));
+        updateEditorExtra();
+      });
+      list.appendChild(button);
+    });
+    document.getElementById('editorSauce').value = editingSauce;
+    document.getElementById('editorSauce').onchange = e => { editingSauce = e.target.value; updateEditorExtra(); };
+    updateEditorExtra();
+    editor.classList.add('active');
+  }
+  function updateEditorExtra() {
+    const toppingTotal = editingToppings.reduce((sum, id) => sum + (toppingCatalog[id]?.price || 0), 0);
+    const sauceTotal = sauceCatalog[editingSauce]?.price || 0;
+    document.getElementById('editorExtraPrice').textContent = formatRupiah(toppingTotal + sauceTotal);
+  }
+  document.getElementById('cancelStudioEdit').addEventListener('click', () => editor.classList.remove('active'));
+  document.getElementById('saveStudioEdit').addEventListener('click', () => {
+    if (activeSlot === null || !boxItems[activeSlot]) return;
+    boxItems[activeSlot].customToppings = editingToppings.map(id => toppingCatalog[id]);
+    boxItems[activeSlot].customSauce = editingSauce;
+    remember(); editor.classList.remove('active'); window.renderBox();
+    say(`Kustomisasi ${boxItems[activeSlot].name} berhasil disimpan.`);
+  });
+  document.getElementById('removeStudioDonut').addEventListener('click', () => {
+    if (activeSlot === null) return;
+    boxItems.splice(activeSlot, 1);
+    remember(); editor.classList.remove('active'); window.renderBox();
+    say('Donat dihapus dari box.');
+  });
+
+  // Enable drag-and-drop toppings into any occupied box slot.
+  document.querySelectorAll('.studio-topping').forEach(tile => {
+    tile.addEventListener('dragstart', event => {
+      event.dataTransfer.setData('application/x-jrdonut', JSON.stringify({ type: 'topping', id: tile.dataset.topping }));
+      event.dataTransfer.effectAllowed = 'copy';
+    });
+    tile.addEventListener('click', () => {
+      if (boxItems.length === 0) return say('Masukkan donat ke box terlebih dahulu.');
+      const target = boxItems.length - 1;
+      applyTopping(target, tile.dataset.topping);
+      say(`Topping ditambahkan ke donat terakhir. Untuk memilih slot lain, ketuk donatnya.`);
+    });
+  });
+
+  document.getElementById('randomBoxBtn').addEventListener('click', () => {
+    const shuffled = [...donuts].sort(() => Math.random() - .5);
+    boxItems = Array.from({ length: boxSize }, (_, index) => ({
+      ...shuffled[index % shuffled.length],
+      customToppings: [],
+      customSauce: 'none'
+    }));
+    remember(); window.renderBox(); say('Random box berhasil dibuat. Kamu masih bisa mengedit setiap donat.');
+  });
+  document.getElementById('clearBoxBtn').addEventListener('click', () => {
+    if (!boxItems.length) return say('Box sudah kosong.');
+    if (!confirm('Kosongkan semua donat di box?')) return;
+    boxItems = [];
+    const promoInput = document.getElementById('promoCode');
+    if (promoInput) promoInput.value = '';
+    remember(); window.renderBox(); say('Box berhasil dikosongkan.');
+  });
+  document.getElementById('undoBoxBtn').addEventListener('click', () => {
+    if (!historyStack.length) return say('Belum ada perubahan untuk di-undo.');
+    redoStack.push(snapshot());
+    const previous = JSON.parse(historyStack.pop());
+    applySnapshot(previous); say('Perubahan terakhir dibatalkan.');
+  });
+  document.getElementById('redoBoxBtn').addEventListener('click', () => {
+    if (!redoStack.length) return say('Tidak ada perubahan untuk di-redo.');
+    historyStack.push(snapshot());
+    const next = JSON.parse(redoStack.pop());
+    applySnapshot(next); say('Perubahan diterapkan kembali.');
+  });
+  function applySnapshot(data) {
+    boxSize = [6,12].includes(Number(data.size)) ? Number(data.size) : 6;
+    boxItems = (data.items || []).map(saved => {
+      const base = donuts.find(d => d.id === Number(saved.id));
+      if (!base) return null;
+      return {
+        ...base,
+        customToppings: (saved.toppings || []).map(id => toppingCatalog[id]).filter(Boolean),
+        customSauce: sauceCatalog[saved.sauce] ? saved.sauce : 'none'
+      };
+    }).filter(Boolean).slice(0, boxSize);
+    document.querySelectorAll('.size-btn').forEach(btn => btn.classList.toggle('active', Number(btn.dataset.size) === boxSize));
+    lastSnapshot = snapshot(); window.renderBox();
+  }
+
+  // Add topping details to the order text and local order-history detail.
+  const customerForm = document.getElementById('customerForm');
+  if (customerForm) {
+    customerForm.addEventListener('submit', () => {
+      // The existing checkout handler builds the order text; this listener is intentionally
+      // additive and leaves its existing form validation and WhatsApp flow intact.
+      const customSummary = boxItems.map((item, index) => {
+        const names = (item.customToppings || []).map(t => t.name);
+        const sauce = sauceCatalog[item.customSauce || 'none'];
+        if (sauce && sauce.id !== 'none') names.push(sauce.name);
+        return names.length ? `${index + 1}. ${item.name}: ${names.join(', ')}` : null;
+      }).filter(Boolean);
+      if (customSummary.length) {
+        const note = document.getElementById('customerNote');
+        const prefix = '[Kustomisasi donat] ' + customSummary.join(' | ');
+        if (note && !note.value.includes('[Kustomisasi donat]')) note.value = [note.value, prefix].filter(Boolean).join('\n');
+      }
+    }, { capture: true });
+  }
+
+  // Keep drag-and-drop available after search/filter redraws the catalog.
+  const catalogObserver = new MutationObserver(() => {
+    document.querySelectorAll('#catalogGrid .donut-card').forEach(card => {
+      if (card.dataset.studioDragReady) return;
+      const productName = card.querySelector('.donut-name')?.textContent;
+      const product = donuts.find(d => d.name === productName);
+      if (!product) return;
+      card.dataset.studioDragReady = '1';
+      card.draggable = true;
+      card.addEventListener('dragstart', event => {
+        event.dataTransfer.setData('application/x-jrdonut', JSON.stringify({ type: 'donut', id: product.id }));
+        event.dataTransfer.effectAllowed = 'copy';
+      });
+    });
+  });
+  catalogObserver.observe(document.getElementById('catalogGrid'), { childList: true, subtree: true });
+
+  // Record click-to-add and box-size changes for undo/redo as well.
+  const originalAddDonut = window.addDonutToBox;
+  window.addDonutToBox = function(product, event) {
+    const before = boxItems.length;
+    originalAddDonut(product, event);
+    setTimeout(() => { if (boxItems.length !== before) remember(); }, 650);
+  };
+  const originalChangeBoxSize = window.changeBoxSize;
+  window.changeBoxSize = function(size, button) {
+    const before = snapshot();
+    originalChangeBoxSize(size, button);
+    if (snapshot() !== before) remember();
+  };
+
+  // Checkout receipt: include custom toppings and sauces in itemized totals.
+  const originalCheckout = window.checkout;
+  window.checkout = function() {
+    originalCheckout();
+    const modal = document.getElementById('successModal');
+    if (!modal || !modal.classList.contains('active')) return;
+    const receipt = document.getElementById('receiptBox');
+    if (!receipt) return;
+    receipt.innerHTML = '';
+    let subtotal = 0;
+    boxItems.forEach((item, index) => {
+      const extras = extrasPrice(item);
+      const lineTotal = item.price + extras;
+      subtotal += lineTotal;
+      const row = document.createElement('div');
+      row.className = 'receipt-item';
+      const detail = [
+        ...(item.customToppings || []).map(t => t.name),
+        ...(item.customSauce && item.customSauce !== 'none' ? [sauceCatalog[item.customSauce].name] : [])
+      ];
+      const label = document.createElement('span');
+      label.textContent = `${index + 1}. ${item.name}${detail.length ? ' — ' + detail.join(', ') : ''}`;
+      const price = document.createElement('span');
+      price.textContent = formatRupiah(lineTotal);
+      row.append(label, price);
+      receipt.appendChild(row);
+    });
+    const promoCode = document.getElementById('promoCode')?.value?.trim().toUpperCase();
+    const discounts = { JRHEMAT10: 10, DONAT5: 5 };
+    const discount = discounts[promoCode] ? Math.round(subtotal * discounts[promoCode] / 100) : 0;
+    const subtotalRow = document.createElement('div');
+    subtotalRow.className = 'receipt-item';
+    subtotalRow.innerHTML = `<strong>Subtotal</strong><strong>${formatRupiah(subtotal)}</strong>`;
+    receipt.appendChild(subtotalRow);
+    if (discount) {
+      const discountRow = document.createElement('div');
+      discountRow.className = 'receipt-item';
+      discountRow.innerHTML = `<span>Diskon ${promoCode}</span><span>-${formatRupiah(discount)}</span>`;
+      receipt.appendChild(discountRow);
+    }
+    const totalRow = document.createElement('div');
+    totalRow.className = 'receipt-total';
+    totalRow.innerHTML = `<span>Total Bayar</span><span>${formatRupiah(subtotal - discount)}</span>`;
+    receipt.appendChild(totalRow);
+  };
+
+  // Clear the saved customization snapshot after the user finishes an order.
+  const originalCloseModal = window.closeModal;
+  window.closeModal = function() {
+    originalCloseModal();
+    try { localStorage.removeItem(STUDIO_CART_KEY); } catch {}
+    historyStack = []; redoStack = []; lastSnapshot = '';
+    remember();
+  };
+
+  // Initialize saved customizations and render the box.
+  remember();
+  window.renderBox();
+})();
 </script>
 
 </body>
