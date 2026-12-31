@@ -1,0 +1,17 @@
+{
+  "zip_source": "jr-donuts-luxury-studio-v2.zip",
+  "node_syntax": "PASS",
+  "duplicate_html_ids": "PASS",
+  "local_assets": "PASS",
+  "critical_interaction_hooks": {
+    "catalog click passes source element": true,
+    "keyboard activation passes source element": true,
+    "scrolls to studio automatically": true,
+    "fly-in animation uses Web Animations": true,
+    "box stays sticky on desktop": true,
+    "mobile box appears before controls": true,
+    "WhatsApp checkout configured": true,
+    "copyright author present": true
+  },
+  "browser_runtime": "NOT VERIFIED: headless Chromium timed out in this environment"
+}
